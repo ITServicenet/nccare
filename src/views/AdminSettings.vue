@@ -510,9 +510,11 @@ onMounted(() => {
 }
 
 /*
- * Status chips use the Nextcloud colour pairs: --color-X is a background tint
- * and --color-X-text the matching foreground, so they stay readable in both
- * the light and the dark theme.
+ * Status chips. What --color-X means changes with the server version: a pale
+ * tint on recent servers, the full colour on Nextcloud 30 and 31, where it
+ * equals --color-X-text and text on it disappears. So the text is always the
+ * main one, on a light mix of the colour, and the colour itself marks the
+ * border and the dot (--color-element-X where the server has it).
  */
 .chips {
 	display: flex;
@@ -541,21 +543,33 @@ onMounted(() => {
 }
 
 .chip--ok {
-	background-color: var(--color-success);
-	color: var(--color-success-text);
-	border-color: var(--color-success-hover);
+	background-color: color-mix(in srgb, var(--color-success) 16%, var(--color-main-background));
+	color: var(--color-main-text);
+	border-color: var(--color-element-success, var(--color-success));
+}
+
+.chip--ok .chip__dot {
+	background-color: var(--color-element-success, var(--color-success));
 }
 
 .chip--warn {
-	background-color: var(--color-warning);
-	color: var(--color-warning-text);
-	border-color: var(--color-warning-hover);
+	background-color: color-mix(in srgb, var(--color-warning) 16%, var(--color-main-background));
+	color: var(--color-main-text);
+	border-color: var(--color-element-warning, var(--color-warning));
+}
+
+.chip--warn .chip__dot {
+	background-color: var(--color-element-warning, var(--color-warning));
 }
 
 .chip--error {
-	background-color: var(--color-error);
-	color: var(--color-error-text);
-	border-color: var(--color-error-hover);
+	background-color: color-mix(in srgb, var(--color-error) 16%, var(--color-main-background));
+	color: var(--color-main-text);
+	border-color: var(--color-element-error, var(--color-error));
+}
+
+.chip--error .chip__dot {
+	background-color: var(--color-element-error, var(--color-error));
 }
 
 .chip--neutral {

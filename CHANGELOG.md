@@ -3,6 +3,13 @@
 All notable changes to NC Care are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 1.0.9 - 2026-12-02
+
+### Fixed
+- On Nextcloud 30 and 31 the status badges and the markers of the security review could not be read: on those
+  versions the background and the text colour of the theme are the same (the "to review" badge was a plain yellow
+  box). The text now uses the main text colour on a light mix, and the state colour marks border and dot.
+
 ## 1.0.8 - 2026-11-26
 
 ### Added

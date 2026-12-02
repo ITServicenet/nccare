@@ -132,12 +132,7 @@ function formatValue(value: unknown): string {
 </template>
 
 <style scoped>
-/*
- * Nextcloud exposes each semantic colour as a pair: --color-X is a background
- * tint and --color-X-text the foreground that stays readable on it. Using the
- * pair keeps the traffic lights legible in both the light and the dark theme,
- * which a single saturated colour would not.
- */
+/* Colours that stay readable on every supported server: see the note on the chips in AdminSettings.vue. */
 
 .summary {
 	display: flex;
@@ -166,21 +161,33 @@ function formatValue(value: unknown): string {
 }
 
 .pill--ok {
-	background-color: var(--color-success);
-	color: var(--color-success-text);
-	border-color: var(--color-success-hover);
+	background-color: color-mix(in srgb, var(--color-success) 16%, var(--color-main-background));
+	color: var(--color-main-text);
+	border-color: var(--color-element-success, var(--color-success));
+}
+
+.pill--ok .pill__dot {
+	background-color: var(--color-element-success, var(--color-success));
 }
 
 .pill--warn {
-	background-color: var(--color-warning);
-	color: var(--color-warning-text);
-	border-color: var(--color-warning-hover);
+	background-color: color-mix(in srgb, var(--color-warning) 16%, var(--color-main-background));
+	color: var(--color-main-text);
+	border-color: var(--color-element-warning, var(--color-warning));
+}
+
+.pill--warn .pill__dot {
+	background-color: var(--color-element-warning, var(--color-warning));
 }
 
 .pill--error {
-	background-color: var(--color-error);
-	color: var(--color-error-text);
-	border-color: var(--color-error-hover);
+	background-color: color-mix(in srgb, var(--color-error) 16%, var(--color-main-background));
+	color: var(--color-main-text);
+	border-color: var(--color-element-error, var(--color-error));
+}
+
+.pill--error .pill__dot {
+	background-color: var(--color-element-error, var(--color-error));
 }
 
 .pill--unknown {
@@ -230,21 +237,21 @@ function formatValue(value: unknown): string {
 }
 
 .check--ok .check__marker {
-	background-color: var(--color-success);
-	color: var(--color-success-text);
-	border-color: var(--color-success-hover);
+	background-color: var(--color-element-success, var(--color-success));
+	color: var(--color-main-background);
+	border-color: var(--color-element-success, var(--color-success));
 }
 
 .check--warn .check__marker {
-	background-color: var(--color-warning);
-	color: var(--color-warning-text);
-	border-color: var(--color-warning-hover);
+	background-color: var(--color-element-warning, var(--color-warning));
+	color: var(--color-main-background);
+	border-color: var(--color-element-warning, var(--color-warning));
 }
 
 .check--error .check__marker {
-	background-color: var(--color-error);
-	color: var(--color-error-text);
-	border-color: var(--color-error-hover);
+	background-color: var(--color-element-error, var(--color-error));
+	color: var(--color-main-background);
+	border-color: var(--color-element-error, var(--color-error));
 }
 
 .check--unknown .check__marker {
